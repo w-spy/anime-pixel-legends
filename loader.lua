@@ -31,17 +31,32 @@ if game.GameId ~= GAME_ID then
 	return
 end
 
-if type(HttpGet) ~= "function" or type(writefile) ~= "function" or type(readfile) ~= "function" or type(isfile) ~= "function" or type(getcustomasset) ~= "function" or type(loadstring) ~= "function" then
-	fail("unsupported executor. Required functions: HttpGet, writefile, readfile, isfile, getcustomasset, loadstring.")
+local hasHttpGet = (type(game) == "userdata" and type(game.HttpGet) == "function") or type(HttpGet) == "function"
+if not hasHttpGet or type(writefile) ~= "function" or type(readfile) ~= "function" or type(isfile) ~= "function" or type(getcustomasset) ~= "function" or type(loadstring) ~= "function" then
+	fail("unsupported executor. Required: HttpGet (game:HttpGet), writefile, readfile, isfile, getcustomasset, loadstring.")
 	return
 end
 
 -- [PHASE 2] The key / access gate will be added here before anything is downloaded.
 -- The loader URL stays exactly the same after that update.
 
+local function httpGet(url)
+	if type(game) == "userdata" and type(game.HttpGet) == "function" then
+		return game:HttpGet(url)
+	end
+	if type(HttpGet) == "function" then
+		local ok, res = pcall(HttpGet, game, url)
+		if ok then
+			return res
+		end
+		return HttpGet(url)
+	end
+	error("HttpGet is not available")
+end
+
 local function tryGet(url, attempts)
 	for i = 1, attempts do
-		local ok, res = pcall(HttpGet, url)
+		local ok, res = pcall(httpGet, url)
 		if ok and type(res) == "string" and #res > 0 then
 			return res
 		end
