@@ -13,8 +13,8 @@ local GAME_ID = 10774764208
 local PAYLOAD_PREFIX = "ItaiDex_AnimePixel_"
 local VERSION_FILE = "version.txt"
 local BASES = {
-	"https://raw.githubusercontent.com/w-spy/anime-pixel-legends/main/",
 	"https://cdn.jsdelivr.net/gh/w-spy/anime-pixel-legends@main/",
+	"https://raw.githubusercontent.com/w-spy/anime-pixel-legends/main/",
 }
 
 local function fail(msg)
@@ -90,7 +90,7 @@ if not version or string.find(version, "..", 1, true) or string.sub(version, -1)
 end
 
 local payloadName = PAYLOAD_PREFIX .. version .. ".lua"
-local payload = fetchPath("payload/" .. payloadName, nil, 3)
+local payload = fetchPath("payload/" .. payloadName, "t=" .. tostring(os.time()) .. tostring(os.clock()), 3)
 if not payload then
 	fail("could not download the hub payload (" .. payloadName .. "). Try again in a moment.")
 	return
