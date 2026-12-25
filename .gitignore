@@ -1,0 +1,26 @@
+# Private editable source, backups, and working files - NEVER publish
+/_src/
+/source/
+_src/
+source/
+_backup/
+*.bak
+*.bak_*
+*.orig
+
+# Root copy of the readable source must never be committed
+/ItaiDex_AnimePixel_*.lua
+/HubCore.lua
+/HubCore_*.lua
+/*.source.lua
+/*.readable.lua
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.tmp
+node_modules/
