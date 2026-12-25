@@ -11,7 +11,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/w-spy/anime-pixel-leg
 ```
 
 - ใช้ได้เฉพาะในเกม **Anime Pixel Legends** (GameId `10774764208`)
-- ต้องใช้ Executor ที่รองรับ `HttpGet`, `writefile`, `readfile`, `isfile`, `getcustomasset`, `loadstring` (เช่น Real)
+- ต้องใช้ Executor ที่รองรับ `HttpGet`, `writefile`, `loadstring` (เช่น Real)
 - ต้องต่ออินเทอร์เน็ต ครั้งแรก loader จะดาวน์โหลดไฟล์ที่จำเป็นไปเก็บไว้ใน workspace ของ Executor
 - บรรทัด loader ด้านบนจะใช้ได้เหมือนเดิมในทุกเวอร์ชันต่อไป ไม่ต้องเปลี่ยนลิงก์
 
@@ -27,7 +27,6 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/w-spy/anime-pixel-leg
 | `loader.lua` | ตัวโหลดหลัก (จุดเข้าเดียวของผู้ใช้) |
 | `version.txt` | เลขเวอร์ชันล่าสุดของตัวฮับ |
 | `payload/` | ตัวฮับที่ obfuscate แล้ว |
-| `assets/` | ไฟล์ภาพโลโก้และชื่อแบรนด์ Itai Dex |
 
 ## ประกาศ
 

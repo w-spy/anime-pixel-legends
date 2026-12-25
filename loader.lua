@@ -17,11 +17,6 @@ local BASES = {
 	"https://cdn.jsdelivr.net/gh/w-spy/anime-pixel-legends@main/",
 }
 
-local ASSETS = {
-	{ name = "itai_dex_logo.png", path = "assets/itai_dex_logo.png" },
-	{ name = "itai_dex_name.png", path = "assets/itai_dex_name.png" },
-}
-
 local function fail(msg)
 	warn("[" .. LOADER_NAME .. "] " .. tostring(msg))
 end
@@ -32,8 +27,8 @@ if game.GameId ~= GAME_ID then
 end
 
 local hasHttpGet = (type(game) == "userdata" and type(game.HttpGet) == "function") or type(HttpGet) == "function"
-if not hasHttpGet or type(writefile) ~= "function" or type(readfile) ~= "function" or type(isfile) ~= "function" or type(getcustomasset) ~= "function" or type(loadstring) ~= "function" then
-	fail("unsupported executor. Required: HttpGet (game:HttpGet), writefile, readfile, isfile, getcustomasset, loadstring.")
+if not hasHttpGet or type(writefile) ~= "function" or type(loadstring) ~= "function" then
+	fail("unsupported executor. Required: HttpGet (game:HttpGet), writefile, loadstring.")
 	return
 end
 
@@ -99,21 +94,6 @@ local payload = fetchPath("payload/" .. payloadName, nil, 3)
 if not payload then
 	fail("could not download the hub payload (" .. payloadName .. "). Try again in a moment.")
 	return
-end
-
-for _, asset in ipairs(ASSETS) do
-	local data = fetchPath(asset.path, nil, 3)
-	if data then
-		local okRead, existing = pcall(readfile, asset.name)
-		if not (okRead and type(existing) == "string" and existing == data) then
-			local okWrite, writeErr = pcall(writefile, asset.name, data)
-			if not okWrite then
-				fail("could not save " .. asset.name .. ": " .. tostring(writeErr))
-			end
-		end
-	else
-		fail("could not download " .. asset.path .. " (the hub will use its text fallback).")
-	end
 end
 
 local okWrite, writeErr = pcall(writefile, payloadName, payload)
